@@ -1,0 +1,71 @@
+Techstack,Links
+"React, Node.js, MongoDB",https://example.com/react-portfolio
+"Angular,.NET, SQL Server",https://example.com/angular-portfolio
+"Vue.js, Ruby on Rails, PostgreSQL",https://example.com/vue-portfolio
+"Python, Django, MySQL",https://example.com/python-portfolio
+"Java, Spring Boot, Oracle",https://example.com/java-portfolio
+"Flutter, Firebase, GraphQL",https://example.com/flutter-portfolio
+"WordPress, PHP, MySQL",https://example.com/wordpress-portfolio
+"Magento, PHP, MySQL",https://example.com/magento-portfolio
+"React Native, Node.js, MongoDB",https://example.com/react-native-portfolio
+"iOS, Swift, Core Data",https://example.com/ios-portfolio
+"Android, Java, Room Persistence",https://example.com/android-portfolio
+"Kotlin, Android, Firebase",https://example.com/kotlin-android-portfolio
+"Android TV, Kotlin, Android NDK",https://example.com/android-tv-portfolio
+"iOS, Swift, ARKit",https://example.com/ios-ar-portfolio
+"Cross-platform, Xamarin, Azure",https://example.com/xamarin-portfolio
+"Backend, Kotlin, Spring Boot",https://example.com/kotlin-backend-portfolio
+"Frontend, TypeScript, Angular",https://example.com/typescript-frontend-portfolio
+"Full-stack, JavaScript, Express.js",https://example.com/full-stack-js-portfolio
+"Machine Learning, Python, TensorFlow",https://example.com/ml-python-portfolio
+"DevOps, Jenkins, Docker",https://example.com/devops-portfolio
+"Python, LangChain, LLM, Prompt Engineering, ChromaDB",https://example.com/genai-portfolio
+"Python, OpenAI API, Groq API, RAG, Vector Database",https://example.com/rag-portfolio
+"Deep Learning, TensorFlow, PyTorch",https://example.com/deep-learning-portfolio
+"Natural Language Processing, Transformers, HuggingFace",https://example.com/nlp-portfolio
+"Computer Vision, OpenCV, YOLO",https://example.com/computer-vision-portfolio
+"SQL, Power BI, Excel, Data Visualization",https://example.com/data-analytics-portfolio
+"Python, Pandas, Tableau",https://example.com/business-intelligence-portfolio
+"Data Engineering, Apache Spark, Hadoop",https://example.com/data-engineering-portfolio
+"ETL, Data Warehousing, Snowflake",https://example.com/etl-portfolio
+"AWS, EC2, Lambda, S3, DynamoDB",https://example.com/aws-cloud-portfolio
+"Azure, Docker, Kubernetes",https://example.com/cloud-devops-portfolio
+"Google Cloud Platform, BigQuery",https://example.com/gcp-portfolio
+"CI/CD, GitHub Actions, Jenkins",https://example.com/cicd-portfolio
+"Terraform, Infrastructure as Code",https://example.com/terraform-portfolio
+"Monitoring, Prometheus, Grafana",https://example.com/monitoring-portfolio
+"React, Next.js, Tailwind CSS",https://example.com/react-next-portfolio
+"Vue.js, Nuxt.js",https://example.com/vue-nuxt-portfolio
+"HTML, CSS, JavaScript, Bootstrap",https://example.com/frontend-portfolio
+"Python, FastAPI, PostgreSQL",https://example.com/fastapi-portfolio
+"Node.js, Express.js, MongoDB",https://example.com/node-backend-portfolio
+".NET Core, C#, SQL Server",https://example.com/dotnet-portfolio
+"Go, Gin Framework",https://example.com/go-backend-portfolio
+"PHP, Laravel, MySQL",https://example.com/laravel-portfolio
+"Flutter, Dart, Firebase",https://example.com/flutter-firebase-portfolio
+"React Native, Expo",https://example.com/react-native-portfolio
+"Adobe Photoshop, Illustrator, Figma",https://example.com/design-portfolio
+"Adobe XD, UI/UX Design",https://example.com/uiux-portfolio
+"Blender, Rhino, CLO3D",https://example.com/3d-design-portfolio
+"Sketch, Wireframing, Prototyping",https://example.com/sketch-portfolio
+"Unity, C#",https://example.com/unity-portfolio
+"Unreal Engine, C++",https://example.com/unreal-portfolio
+"Network Security, SIEM, SOC",https://example.com/cybersecurity-portfolio
+"Ethical Hacking, Kali Linux, OWASP",https://example.com/security-portfolio
+"Selenium, Test Automation",https://example.com/testing-portfolio
+"Cypress, Playwright",https://example.com/frontend-testing-portfolio
+"Retail Analytics, Inventory Management",https://example.com/retail-portfolio
+"CRM, Customer Experience",https://example.com/crm-portfolio
+"Supply Chain, Logistics",https://example.com/supply-chain-portfolio
+"E-commerce, Shopify, WooCommerce",https://example.com/ecommerce-portfolio
+"Financial Analysis, Excel, SQL",https://example.com/finance-portfolio
+"Healthcare Analytics, Medical Imaging AI",https://example.com/healthcare-portfolio
+"Digital Marketing, SEO, Google Analytics",https://example.com/marketing-portfolio
+"HR Analytics, Talent Acquisition",https://example.com/hr-portfolio
+"SAP, ERP Integration",https://example.com/sap-portfolio
+"Salesforce CRM, Automation",https://example.com/salesforce-portfolio
+Microsoft Dynamics 365,https://example.com/dynamics-portfolio
+"Arduino, ESP32, IoT",https://example.com/iot-portfolio
+"Raspberry Pi, Embedded C",https://example.com/embedded-portfolio
+"Solidity, Ethereum, Smart Contracts",https://example.com/blockchain-portfolio
+"AI Chatbot, LangChain, Streamlit",https://example.com/chatbot-portfolio
