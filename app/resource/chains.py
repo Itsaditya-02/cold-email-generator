@@ -8,9 +8,14 @@ from dotenv import load_dotenv
 load_dotenv()
 
 class Chain:
+
     def __init__(self, user_name="Aditya Gupta"):
         self.user_name = user_name
-        self.llm = ChatGroq(temperature=0, groq_api_key=os.getenv("GROQ_API_KEY"), model_name="meta-llama/llama-4-scout-17b-16e-instruct")
+        self.llm = ChatGroq(
+            temperature=0,
+            groq_api_key=os.getenv("GROQ_API_KEY"),
+            model_name="openai/gpt-oss-120b"
+        )
 
     def extract_jobs(self, cleaned_text):
         prompt_extract = PromptTemplate.from_template(
@@ -20,6 +25,7 @@ class Chain:
             ### INSTRUCTION:
             The scraped text is from the career's page of a website.
             Your job is to extract the job postings and return them in JSON format containing the following keys: `role`, `experience`, `skills` and `description`.
+            If no job posting is present in the text, return an empty list [].
             Only return the valid JSON.
             ### VALID JSON (NO PREAMBLE):
             """
@@ -31,6 +37,8 @@ class Chain:
             res = json_parser.parse(res.content)
         except OutputParserException:
             raise OutputParserException("Context too big. Unable to parse jobs.")
+        if not res:
+            return []
         return res if isinstance(res, list) else [res]
 
     def write_mail(self, job, links):

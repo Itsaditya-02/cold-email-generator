@@ -12,7 +12,7 @@ def create_streamlit_app(llm, portfolio, clean_text):
     # Sidebar
     with st.sidebar:
         st.markdown("## 🛠️ Tech Stack")
-        tech_stack = ["Python", "Streamlit", "LangChain", "Groq API", "LLaMA 4 Scout", "ChromaDB", "BeautifulSoup"]
+        tech_stack = ["Python", "Streamlit", "LangChain", "Groq API", "GPT-OSS 120B", "ChromaDB", "BeautifulSoup"]
         for tech in tech_stack:
             st.markdown(f"✅ `{tech}`")
         st.markdown("---")
@@ -22,7 +22,7 @@ def create_streamlit_app(llm, portfolio, clean_text):
         st.markdown("3. 📋 Copy the generated email")
         st.markdown("---")
         st.markdown("**Built by Aditya Gupta**")
-        st.markdown("Powered by Groq + LLaMA 4 Scout 🚀")
+        st.markdown("Powered by Groq + GPT-OSS 120B 🚀")
 
     # Title
     st.title("🚀 AI-Powered Cold Email Generator")
@@ -39,7 +39,7 @@ def create_streamlit_app(llm, portfolio, clean_text):
             <p>⬇️</p>
             <p>🌐 Web Scraping</p>
             <p>⬇️</p>
-            <p>🧠 LLaMA 4 Scout</p>
+            <p>🧠 GPT-OSS 120B</p>
             <p>⬇️</p>
             <p>📄 Extract Skills & Role</p>
             <p>⬇️</p>
@@ -49,7 +49,7 @@ def create_streamlit_app(llm, portfolio, clean_text):
 
     with main_col:
         # URL Input
-        url_input = st.text_input("🔗 Enter Job Posting URL:", placeholder="https://jobs.example.com/job/123")
+        url_input = st.text_input("🔗 Enter Job Posting URL:", placeholder="https://example.com")
         
         # Styled Generate Button
         st.markdown("""
@@ -81,9 +81,20 @@ def create_streamlit_app(llm, portfolio, clean_text):
                     progress_placeholder = st.empty()
 
                     progress_placeholder.info("🔍 Reading job posting...")
-                    loader = WebBaseLoader([url_input])
-                    data = clean_text(loader.load().pop().page_content)
+                    loader = WebBaseLoader(
+                        web_paths=[url_input],
+                        header_template={
+                            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+                        }
+                    )
+                    docs = loader.load()
+                    data = clean_text(docs[0].page_content) if docs else ""
                     time.sleep(0.5)
+
+                    if len(data.strip()) < 100:
+                        progress_placeholder.empty()
+                        st.warning("⚠️ This website blocked automated scraping or returned an empty page. Try another job board URL (e.g., Greenhouse, Lever, or Workday).")
+                        st.stop()
 
                     progress_placeholder.info("🧠 Extracting skills...")
                     portfolio.load_portfolio()
@@ -98,37 +109,42 @@ def create_streamlit_app(llm, portfolio, clean_text):
 
                     progress_placeholder.empty()
 
-                    for job in jobs:
-                        skills = job.get('skills', [])
-                        links = portfolio.query_links(skills)
-                        email = llm.write_mail(job, links)
+                    if not jobs:
+                        st.warning("⚠️ No job details could be extracted from this URL. The posting may be expired or dynamically loaded via JavaScript.")
+                    else:
+                        for job in jobs:
+                            skills = job.get('skills', [])
+                            if isinstance(skills, str):
+                                skills = [skills]
+                            links = portfolio.query_links(skills)
+                            email = llm.write_mail(job, links)
 
-                        # Success box
-                        st.success("✅ Job Successfully Analyzed!")
-                        col1, col2, col3 = st.columns(3)
-                        with col1:
-                            st.markdown("✔️ Role Found")
-                        with col2:
-                            st.markdown("✔️ Skills Extracted")
-                        with col3:
-                            st.markdown("✔️ Email Generated")
+                            # Success box
+                            st.success("✅ Job Successfully Analyzed!")
+                            col1, col2, col3 = st.columns(3)
+                            with col1:
+                                st.markdown("✔️ Role Found")
+                            with col2:
+                                st.markdown("✔️ Skills Extracted")
+                            with col3:
+                                st.markdown("✔️ Email Generated")
 
-                        st.markdown("---")
+                            st.markdown("---")
 
-                        # Job Details Card
-                        st.markdown("### 🎯 Job Details")
-                        st.markdown(f"💼 **Role:** {job.get('role', 'N/A')}")
-                        st.markdown(f"🎯 **Experience:** {job.get('experience', 'N/A')}")
-                        st.markdown(f"🛠️ **Skills:**")
-                        for skill in skills:
-                            st.markdown(f"• {skill}")
+                            # Job Details Card
+                            st.markdown("### 🎯 Job Details")
+                            st.markdown(f"💼 **Role:** {job.get('role', 'N/A')}")
+                            st.markdown(f"🎯 **Experience:** {job.get('experience', 'N/A')}")
+                            st.markdown(f"🛠️ **Skills:**")
+                            for skill in skills:
+                                st.markdown(f"• {skill}")
 
-                        st.markdown("---")
+                            st.markdown("---")
 
-                        # Email Preview
-                        st.markdown("### 📧 Generated Cold Email")
-                        st.code(email, language='markdown')
-                        st.info("📋 Click the copy icon on the top right of the email box to copy!")
+                            # Email Preview
+                            st.markdown("### 📧 Generated Cold Email")
+                            st.code(email, language='markdown')
+                            st.info("📋 Click the copy icon on the top right of the email box to copy!")
 
                 except Exception as e:
                     st.error(f"❌ An Error Occurred: {e}")
@@ -136,7 +152,7 @@ def create_streamlit_app(llm, portfolio, clean_text):
     # Footer
     st.markdown("---")
     st.markdown(
-        "<div style='text-align: center; color: gray;'>Built by <b>Aditya Gupta</b> | Powered by Groq + LLaMA 4 Scout 🚀</div>",
+        "<div style='text-align: center; color: gray;'>Built by <b>Aditya Gupta</b> | Powered by Groq + GPT-OSS 120B 🚀</div>",
         unsafe_allow_html=True
     )
 
