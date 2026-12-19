@@ -1,23 +1,24 @@
 import pandas as pd
-import chromadb
-import uuid
-
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
 
 class Portfolio:
     def __init__(self, file_path="app/resource/my_portfolio.csv"):
         self.file_path = file_path
         self.data = pd.read_csv(file_path)
-        self.chroma_client = chromadb.EphemeralClient()
-        self.collection = self.chroma_client.get_or_create_collection(name="portfolio")
+        self.vectorizer = TfidfVectorizer()
+        self.tfidf_matrix = None
 
     def load_portfolio(self):
-        if not self.collection.count():
-            for _, row in self.data.iterrows():
-                self.collection.add(documents=row["Techstack"],
-                                    metadatas={"links": row["Links"]},
-                                    ids=[str(uuid.uuid4())])
+        if self.tfidf_matrix is None:
+            self.tfidf_matrix = self.vectorizer.fit_transform(self.data["Techstack"].fillna(""))
 
     def query_links(self, skills):
         if not skills:
             return []
-        return self.collection.query(query_texts=skills, n_results=2).get('metadatas', [])
+        self.load_portfolio()
+        query_text = " ".join(skills) if isinstance(skills, list) else str(skills)
+        query_vec = self.vectorizer.transform([query_text])
+        scores = cosine_similarity(query_vec, self.tfidf_matrix).flatten()
+        top_indices = scores.argsort()[::-1][:2]
+        return [[{"links": self.data.iloc[i]["Links"]}] for i in top_indices if scores[i] > 0]
